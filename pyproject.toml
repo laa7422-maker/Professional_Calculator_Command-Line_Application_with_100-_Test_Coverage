@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "calculator"
+version = "1.0.0"
+description = "A robust command-line calculator with a REPL interface."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+calculator = "main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--cov=calculator",
+    "--cov=main",
+    "--cov-report=term-missing",
+    "--cov-fail-under=100",
+    "-v",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["calculator", "main"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 100
